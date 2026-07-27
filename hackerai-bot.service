@@ -1,0 +1,33 @@
+[Unit]
+Description=HackerAI Attack Bot
+After=network.target bluetooth.target
+Wants=network.target bluetooth.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/attack_kit
+ExecStart=/usr/bin/python3 /opt/attack_kit/bot.py
+Restart=always
+RestartSec=3
+StartLimitIntervalSec=30
+StartLimitBurst=5
+
+# Watchdog — если бот завис на 30 сек, systemd перезапустит
+WatchdogSec=30
+
+# Graceful shutdown
+TimeoutStopSec=5
+KillSignal=SIGTERM
+KillMode=process
+
+# Защита от Fork-бомбы (потоки внутри разрешены)
+TasksMax=100
+
+# Логирование
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

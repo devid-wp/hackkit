@@ -1,0 +1,8 @@
+config.py
+__pycache__/
+*.pyc
+state.json
+bot.log
+*.cap
+*.hc22000
+*.csv

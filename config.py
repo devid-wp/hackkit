@@ -15,7 +15,12 @@ BLE_DEFAULT_COUNT = 150
 BLE_DEFAULT_INTERVAL = 0.03
 
 # ID админов (кто может писать боту)
-# Свой ID узнаёшь через @userinfobot в Telegram
 ADMIN_IDS = [
     5001690315,  # замени на свой Telegram ID
 ]
+
+# Webhook (для скорости). Оставь None, если используешь polling
+# Если есть nginx — укажи https://твой-домен/
+# Если нет — оставь None, бот сам переключится на polling
+WEBHOOK_URL = None
+WEBHOOK_PORT = 8443
